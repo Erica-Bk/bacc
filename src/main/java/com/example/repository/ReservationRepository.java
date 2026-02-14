@@ -9,7 +9,7 @@ import com.example.entity.Reservation;
 
 public interface ReservationRepository extends JpaRepository<Reservation, Integer> {
     List<Reservation> findByDateHeureArriveeBetweenOrderByDateHeureArriveeAsc(
-            LocalDateTime start,
-            LocalDateTime end
+            LocalDateTime debut,
+            LocalDateTime fin
     );
 }

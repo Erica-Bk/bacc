@@ -1,6 +1,6 @@
 package com.example.controller;
 
-import com.example.dto.OptimisationResponseDTO;
+import com.example.dto.OptimisationDTO;
 import com.example.service.OptimisationService;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,7 +17,7 @@ public class OptimisationController {
     }
 
     @GetMapping("/optimisation")
-    public OptimisationResponseDTO optimiser(@RequestParam("date") LocalDate date) {
+    public OptimisationDTO optimisation(@RequestParam("date") LocalDate date) {
         return optimisationService.optimiser(date);
     }
 }
