@@ -42,9 +42,7 @@ INSERT INTO distance (id_hotel1, id_hotel2, distance_km) VALUES
 (2, 3, 2),
 (3, 4, 5),
 (4, 5, 8),
-
 (2, 1, 3);
-
 
 CREATE TABLE reservation (
     id SERIAL PRIMARY KEY,
@@ -61,6 +59,14 @@ INSERT INTO reservation (nom, prenom, nbr_personnes, date_heure_arrivee, id_hote
 ('Razafy', 'Davida', 1, '2026-01-01 09:00:00', 2),
 ('Randria', 'Lova', 1, '2026-01-01 09:35:00', 2),
 ('Rafeno', 'Solo', 2, '2026-01-01 09:10:00', 5);
+
+CREATE TABLE parametre (
+    id SERIAL PRIMARY KEY,
+    vitesse_moyenne NUMERIC(10,2),
+    temps_attente INT
+);
+
+
 
 CREATE TABLE scenario_trajet (
     id SERIAL PRIMARY KEY,
@@ -89,13 +95,6 @@ CREATE TABLE scenario_reservation (
 
 
 ----
-
-
-CREATE TABLE parametre (
-    id SERIAL PRIMARY KEY,
-    vitesse_moyenne NUMERIC(10,2),
-    temps_attente INT
-);
 
 
 -- nbr personne izay ngeza aloha => (raha antonina) jerena rah mbola afaka asiana 
