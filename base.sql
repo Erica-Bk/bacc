@@ -41,8 +41,11 @@ INSERT INTO distance (id_hotel1, id_hotel2, distance_km) VALUES
 (1, 5, 12),
 (2, 3, 2),
 (3, 4, 5),
-(4, 5, 8),
-(2, 1, 3);
+(4, 5, 8);
+INSERT INTO distance(id_hotel1, id_hotel2, distance_km) VALUES
+(2, 4, 6),  -- Carlton -> Colbert (ex)
+(2, 5, 10), -- Carlton -> Panorama (ex)
+(3, 5, 9);  -- Ibis -> Panorama (ex)
 
 CREATE TABLE reservation (
     id SERIAL PRIMARY KEY,
@@ -70,19 +73,19 @@ INSERT INTO parametre (vitesse_moyenne, temps_attente) VALUES
 
 
 
-CREATE TABLE scenario_trajet (
-    id SERIAL PRIMARY KEY,
-    id_vehicule INT REFERENCES vehicule(id),
-    heure_depart TIMESTAMP,
-    duree_trajet_min INT,
-    heure_disponibilite TIMESTAMP
-);
+-- CREATE TABLE scenario_trajet (
+--     id SERIAL PRIMARY KEY,
+--     id_vehicule INT REFERENCES vehicule(id),
+--     heure_depart TIMESTAMP,
+--     duree_trajet_min INT,
+--     heure_disponibilite TIMESTAMP
+-- );
 
-CREATE TABLE scenario_reservation (
-    id SERIAL PRIMARY KEY,
-    id_scenario_trajet INT REFERENCES scenario_trajet(id),
-    id_reservation INT REFERENCES reservation(id)
-);
+-- CREATE TABLE scenario_reservation (
+--     id SERIAL PRIMARY KEY,
+--     id_scenario_trajet INT REFERENCES scenario_trajet(id),
+--     id_reservation INT REFERENCES reservation(id)
+-- );
 
 
 
