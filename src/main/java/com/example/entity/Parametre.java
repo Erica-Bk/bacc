@@ -2,6 +2,8 @@ package com.example.entity;
 
 import jakarta.persistence.*;
 
+@Entity
+@Table(name = "parametre")
 public class Parametre {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
