@@ -1,5 +1,7 @@
 package com.example.service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,5 +30,11 @@ public class ReservationService {
 
     public void deleteById(int id) {
         reservationRepository.deleteById(id);
+    }
+
+    public List<Reservation> findByDate(LocalDate date) {
+        LocalDateTime debut = date.atStartOfDay();
+        LocalDateTime fin = date.plusDays(1).atStartOfDay().minusNanos(1);
+        return reservationRepository.findByDateHeureArriveeBetweenOrderByDateHeureArriveeAsc(debut, fin);
     }
 }

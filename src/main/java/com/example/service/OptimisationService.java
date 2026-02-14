@@ -91,7 +91,8 @@ public class OptimisationService {
             trajets.addAll(trajetsGroupe);
         }
 
-        return new OptimisationDTO(date, ta, groupes, trajets);
+        return new OptimisationDTO(date, ta, vitesse, groupes, trajets);
+
     }
 
     // ===================== BASIC DATA =====================
@@ -475,6 +476,8 @@ public class OptimisationService {
         Vehicule v = etat.getVehicule();
         String carburant = (v.getCarburant() != null) ? v.getCarburant().getNom() : null;
 
+        int places = v.getNbrPlaces();
+
         List<ReservationDTO> depotsDTO = new ArrayList<>();
         for (Reservation r : depots) depotsDTO.add(convertirReservation(r));
 
@@ -484,6 +487,7 @@ public class OptimisationService {
                 depart,
                 retourTnr,
                 dureeMin,
+                places,
                 depotsDTO
         );
     }

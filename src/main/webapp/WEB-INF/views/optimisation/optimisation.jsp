@@ -1,0 +1,72 @@
+<%@ page contentType="text/html; charset=UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Optimisation</title>
+</head>
+<body>
+
+<h2>Optimisation</h2>
+
+<c:if test="${not empty error}">
+    <p style="color:red;"><b>${error}</b></p>
+</c:if>
+
+<!-- 1) FILTRE (reste sur la même page /optimisation) -->
+<form action="<%= request.getContextPath() %>/optimisation" method="get">
+    <label>Date (filtre) :</label>
+    <input type="date" name="date" value="${dateDefaut}" />
+    <button type="submit">Filtrer</button>
+    <a href="<%= request.getContextPath() %>/optimisation">Réinitialiser</a>
+</form>
+
+<br/>
+
+<!-- 2) VOIR SCENARIOS (va vers /optimisation/resultat) -->
+<form action="<%= request.getContextPath() %>/optimisation/resultat" method="get">
+    <label>Date (obligatoire) :</label>
+    <input type="date" name="date" value="${dateDefaut}" required />
+    <button type="submit">Voir les scénarios</button>
+</form>
+
+<hr/>
+
+<h3>Liste des réservations</h3>
+
+<c:if test="${empty reservations}">
+    <p>Aucune réservation.</p>
+</c:if>
+
+<c:if test="${not empty reservations}">
+    <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Personnes</th>
+            <th>Date/Heure arrivée</th>
+            <th>Hôtel</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <c:forEach var="r" items="${reservations}">
+            <tr>
+                <td>${r.id}</td>
+                <td>${r.nom}</td>
+                <td>${r.prenom}</td>
+                <td>${r.nbrpersonnes}</td>
+                <td>${r.dateHeureArrivee}</td>
+                <td>${r.hotel.nom}</td>
+            </tr>
+        </c:forEach>
+        </tbody>
+    </table>
+</c:if>
+
+</body>
+</html>
