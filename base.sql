@@ -65,6 +65,8 @@ CREATE TABLE parametre (
     vitesse_moyenne NUMERIC(10,2),
     temps_attente INT
 );
+INSERT INTO parametre (vitesse_moyenne, temps_attente) VALUES
+(20.00, 30);
 
 
 
@@ -82,16 +84,6 @@ CREATE TABLE scenario_reservation (
     id_reservation INT REFERENCES reservation(id)
 );
 
-
-
--- CREATE TABLE scenario (
---     id SERIAL PRIMARY KEY,
---     id_reservation INT REFERENCES reservation(id),
---     id_vehicule INT REFERENCES vehicule(id),
---     heure_depart 
---     duree_trajet_aller_retour
---     heure_disponibilite
--- );
 
 
 ----
