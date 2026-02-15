@@ -14,7 +14,7 @@
 <div class="optimisation-container">
 
 
-<h2>Optimisation</h2>
+<h2 class="optimisation-title">Optimisation</h2>
 
 <c:if test="${not empty error}">
     <p style="color:red;"><b>${error}</b></p>
@@ -39,14 +39,14 @@
 
 <hr/>
 
-<h3>Liste des réservations</h3>
+<h3 class="optimisation-title">Liste des réservations</h3>
 
 <c:if test="${empty reservations}">
     <p>Aucune réservation.</p>
 </c:if>
 
 <c:if test="${not empty reservations}">
-    <table border="1" cellpadding="6" cellspacing="0">
+    <table border="1" cellpadding="6" cellspacing="0" class="table-reservations">
         <thead>
         <tr>
             <th>ID</th>
