@@ -1,0 +1,42 @@
+/* Conteneur principal */
+.optimisation-container {
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* Titre */
+.optimisation-title {
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+/* Bloc formulaire */
+.filter-box {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+/* Boutons */
+.btn-optimisation {
+    min-width: 140px;
+}
+
+/* Tableau */
+.table-reservations {
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table-reservations thead {
+    background-color: #212529;
+    color: white;
+}
+
+.table-reservations tbody tr:hover {
+    background-color: #f2f2f2;
+    transition: 0.2s;
+}

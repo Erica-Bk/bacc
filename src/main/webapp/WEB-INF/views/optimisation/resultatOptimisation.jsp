@@ -6,8 +6,15 @@
 <head>
     <meta charset="UTF-8">
     <title>Résultat optimisation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style-liste.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style-resultat-optimisation.css">
+
 </head>
 <body>
+
+<div class="resultat-container">
+
 
 <h2>Résultat optimisation</h2>
 
@@ -106,5 +113,6 @@
 
 </c:if>
 
+</div>
 </body>
 </html>

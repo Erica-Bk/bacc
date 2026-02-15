@@ -1,0 +1,43 @@
+.resultat-container {
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* Bloc paramètres */
+.parametre-box {
+    background-color: #e9f5ff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+/* Titres sections */
+.section-title {
+    margin-top: 40px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* Table groupes */
+.table-groupes thead {
+    background-color: #343a40;
+    color: white;
+}
+
+/* Table trajets */
+.table-trajets thead {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.table-trajets tbody tr:hover {
+    background-color: #f1f7ff;
+}
+
+/* Disponibilité véhicule */
+.disponible-text {
+    font-size: 0.9rem;
+    color: #198754;
+    font-weight: 500;
+}
