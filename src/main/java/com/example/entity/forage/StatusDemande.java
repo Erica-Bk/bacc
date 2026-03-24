@@ -1,6 +1,6 @@
 package com.example.entity.forage;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 import jakarta.persistence.*;
 
@@ -20,7 +20,7 @@ public class StatusDemande {
     private Status status;
 
     @Column(name = "date_status", unique = true, nullable = false)
-    private Date date;
+    private LocalDate date;
 
     public int getId() {
         return id;
@@ -46,11 +46,11 @@ public class StatusDemande {
         this.status = status;
     }
 
-    public Date getDate() {
+    public LocalDate getDate() {
         return date;
     }
 
-    public void setDate(Date date) {
+    public void setDate(LocalDate date) {
         this.date = date;
     }
 }

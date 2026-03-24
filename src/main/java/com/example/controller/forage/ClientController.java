@@ -40,7 +40,9 @@ public class ClientController {
         ModelAndView mv = new ModelAndView("redirect:/demandes/list");
         
         try {
-            Client client = new Client(nom, contact);
+            Client client = new Client();
+            client.setNom(nom);
+            client.setContact(contact);
             
             clientService.save(client);
             

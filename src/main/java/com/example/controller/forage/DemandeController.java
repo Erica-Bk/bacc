@@ -1,6 +1,9 @@
 package com.example.controller.forage;
 
 import com.example.service.forage.*;
+import java.time.LocalDate;
+
+import com.example.dto.forage.DemandeDTO;
 import com.example.entity.forage.*;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -24,11 +28,35 @@ public class DemandeController {
     @Autowired
     private DistrictService districtService;
 
+    @Autowired
+    private StatusService statusService;
+
+    @Autowired
+    private StatusDemandeService statusDemandeService;
+
     @GetMapping("/demandes/list")
     public ModelAndView listDemandes() {
         ModelAndView mv = new ModelAndView("forage/liste-demandes");
         List<Demande> demandes = demandeService.findAll();
-        mv.addObject("demandes", demandes);
+
+        List<DemandeDTO> demandeDTOs = new ArrayList<>();
+
+        for(Demande demande: demandes){
+            StatusDemande statusDemande = statusDemandeService.findByDemande(demande);
+            
+            if (statusDemande != null) {
+                DemandeDTO demandeDTO = new DemandeDTO();
+                
+                demandeDTO.setClientNom(demande.getClient().getNom());
+                demandeDTO.setDistrictNom(demande.getDistrict().getNom());
+                demandeDTO.setStatus(statusDemande.getStatus().getNom());
+                demandeDTO.setDate(statusDemande.getDate());
+                
+                demandeDTOs.add(demandeDTO);
+            }
+        }
+
+        mv.addObject("demandes", demandeDTOs);
         return mv;
     }
 
@@ -36,11 +64,9 @@ public class DemandeController {
     public ModelAndView showCreateForm() {
         ModelAndView mv = new ModelAndView("forage/create-demande");
         
-        // Get all clients for dropdown
         List<Client> clients = clientService.findAll();
         mv.addObject("clients", clients);
         
-        // Get all districts for dropdown
         List<District> districts = districtService.findAll();
         mv.addObject("districts", districts);
         
@@ -54,27 +80,39 @@ public class DemandeController {
         ModelAndView mv = new ModelAndView("redirect:/demandes/list");
         
         try {
-            // Create new demande
             Demande demande = new Demande();
             
-            // Set client
             Client client = clientService.findById(clientId);
             demande.setClient(client);
             
-            // Set district
             District district = districtService.findById(districtId);
             demande.setDistrict(district);
             
-            // Set date
             demande.setDate(java.sql.Date.valueOf(date));
             
-            // Save demande
             demandeService.save(demande);
             
-            mv.addObject("success", "Demande created successfully!");
+            StatusDemande statusDemande = new StatusDemande();
+            statusDemande.setDemande(demande);
+            statusDemande.setDate(LocalDate.now());
+            
+            List<Status> statuses = statusService.findAll();
+            Status createdStatus = null;
+            for(Status s : statuses){
+                if(s.getNom().equals("Crée")){
+                    createdStatus = s;
+                    break;
+                }
+            }
+            
+            if (createdStatus != null) {
+                statusDemande.setStatus(createdStatus);
+                statusDemandeService.save(statusDemande);
+            }
+            
+            mv.addObject("success", "Demande created :3");
         } catch (Exception e) {
-            mv.addObject("error", "Error creating demande: " + e.getMessage());
-            // If error, redirect back to create form
+            mv.addObject("error", "Error :< [" + e.getMessage() + "]");
             mv.setViewName("redirect:/demandes/create");
         }
         

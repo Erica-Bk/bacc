@@ -1,6 +1,7 @@
 com\example\controller\forage\DemandeController.class
 com\example\entity\forage\Detail.class
 com\example\dto\bacc\TrajetDTO.class
+com\example\dto\forage\DemandeDTO.class
 com\example\entity\bacc\Matiere.class
 com\example\service\forage\StatusDemandeService.class
 com\example\repository\forage\DevisRepository.class
@@ -47,6 +48,7 @@ com\example\dto\bacc\OptimisationResponseDTO.class
 com\example\entity\bacc\Operateur.class
 com\example\repository\forage\DemandeRepository.class
 com\example\repository\bacc\ParametreRepository.class
+com\example\controller\forage\ClientController.class
 com\example\entity\forage\Status.class
 com\example\entity\forage\Client.class
 com\example\config\WebConfig.class

@@ -1,18 +1,19 @@
 package com.example.dto.forage;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 public class DemandeDTO {
     private int id;
     private String clientNom;
     private String districtNom;
-    private Date date;
+    private LocalDate date;
     private String status;
 
     public DemandeDTO() {
     }
 
-    public DemandeDTO(int id, String clientNom, String districtNom, Date date, String status) {
+    public DemandeDTO(int id, String clientNom, String districtNom, LocalDate date, String status) {
         this.id = id;
         this.clientNom = clientNom;
         this.districtNom = districtNom;
@@ -44,11 +45,11 @@ public class DemandeDTO {
         this.districtNom = districtNom;
     }
     
-    public Date getDate() {
+    public LocalDate getDate() {
         return date;
     }
 
-    public void setDate(Date date) {
+    public void setDate(LocalDate date) {
         this.date = date;
     }
 

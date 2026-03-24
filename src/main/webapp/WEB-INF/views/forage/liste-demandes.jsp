@@ -46,6 +46,7 @@
                         <th>Client</th>
                         <th>District</th>
                         <th>Date Demande</th>
+                        <th>Status</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -54,11 +55,10 @@
                             <c:forEach var="demande" items="${demandes}">
                                 <tr>
                                     <td>${demande.id}</td>
-                                    <td>${demande.client.nom}</td>
-                                    <td>${demande.district.nom}</td>
-                                    <td>
-                                        <fmt:formatDate value="${demande.date}" pattern="dd/MM/yyyy"/>
-                                    </td>
+                                    <td>${demande.clientNom}</td>
+                                    <td>${demande.districtNom}</td>
+                                    <td>${demande.date}</td>
+                                    <td>${demande.status}</td>
                                 </tr>
                             </c:forEach>
                         </c:when>

@@ -87,7 +87,7 @@ INSERT INTO details (montant, nom, id_devis, date_detail) VALUES
 (5000.50, 'Carrelage', 2, '2026-04-25');
 
 INSERT INTO status (nom) VALUES
-('En attente'),
+('Crée'),
 ('En cours'),
 ('Validé'),
 ('Refusé'),
