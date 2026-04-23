@@ -10,15 +10,7 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/resultat.css">
 </head>
 <body>
-    <div>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark p-3">
-            <strong class="text-white me-3">ETU003537</strong>
-            <div class="navbar-nav">
-                <a href="${pageContext.request.contextPath}/demandes/list" class="nav-link">List</a>
-                <a href="${pageContext.request.contextPath}/demandes/create" class="nav-link">Create Demande</a>
-            </div>
-        </nav>
-    </div>
+    <jsp:include page="../inc/nav.jsp" />
     
     <div class="container mt-4">
         <div class="header">
@@ -27,7 +19,6 @@
         </div>
         
         <div class="form-container">
-            <%-- Display success or error message --%>
             <c:if test="${not empty param.success}">
                 <div class="alert alert-success" id="alertMsg">
                     ${param.success}
@@ -39,8 +30,8 @@
                 </div>
             </c:if>
             
+        <div class="table-container">
             <form action="${pageContext.request.contextPath}/demandes/insert" method="POST" id="insertForm">
-                <!-- Client Select Option -->
                 <div class="form-group">
                     <label for="client" class="required">Client</label>
                     <select name="client" id="client" required>
@@ -51,7 +42,6 @@
                     </select>
                 </div>
                 
-                <!-- District Select Option -->
                 <div class="form-group">
                     <label for="district" class="required">District</label>
                     <select name="district" id="district" required>
@@ -61,15 +51,9 @@
                         </c:forEach>
                     </select>
                 </div>
-                
-                <!-- Date Input -->
-                <div class="form-group">
-                    <label for="date" class="required">Date</label>
-                    <input type="date" name="date" id="date" required>
-                </div>
-                
                 <button type="submit" class="btn-submit">Insert Demande</button>
             </form>
+            </div>
         </div>
     </div>
 </body>

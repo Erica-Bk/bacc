@@ -1,5 +1,7 @@
 package com.example.service.forage;
 
+import com.example.entity.forage.Demande;
+import com.example.entity.forage.Detail;
 import com.example.entity.forage.Devis;
 import com.example.repository.forage.DevisRepository;
 
@@ -24,5 +26,17 @@ public class DevisService {
     
     public Devis findByDemandeId(int idDemande) {
         return devisRepository.findByDemandeId(idDemande);
+    }
+
+    public Devis save(Devis devis) {
+        return devisRepository.save(devis);
+    }
+
+    public void deleteById(int id) {
+        devisRepository.deleteById(id);
+    }
+    
+    public List<Devis> findDemandeDevis(Demande demande) {
+        return devisRepository.findByDemande(demande);
     }
 }

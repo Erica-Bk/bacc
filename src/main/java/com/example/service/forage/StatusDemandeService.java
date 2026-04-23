@@ -1,6 +1,7 @@
 package com.example.service.forage;
 
 import com.example.entity.forage.Demande;
+import com.example.entity.forage.Status;
 import com.example.entity.forage.StatusDemande;
 import com.example.repository.forage.StatusDemandeRepository;
 
@@ -23,11 +24,24 @@ public class StatusDemandeService {
         return statusDemandeRepository.findById(id).orElse(null);
     }
     
+    public List<StatusDemande> findByStatus(Status status) {
+        List<StatusDemande> statusDemande = statusDemandeRepository.findByStatus(status);
+        return statusDemande;
+    }
+    
     public StatusDemande save(StatusDemande statusDemande) {
         return statusDemandeRepository.save(statusDemande);
     }
     
-    // Method to handle multiple statuses by returning the most recent one
+    public StatusDemande update(StatusDemande statusDemande) {
+        return statusDemandeRepository.save(statusDemande);
+    }
+    
+    public List<StatusDemande> findAllByDemande(Demande demande) {
+        List<StatusDemande> statuses = statusDemandeRepository.findByDemande(demande);
+        return statuses;
+    }
+
     public StatusDemande findByDemande(Demande demande) {
         List<StatusDemande> statuses = statusDemandeRepository.findByDemande(demande);
         
@@ -43,6 +57,11 @@ public class StatusDemandeService {
     
     // Alternative: Use the more efficient repository method (if you have the correct column name)
     public StatusDemande findLatestByDemande(Demande demande) {
-        return statusDemandeRepository.findTopByDemandeOrderByDateDesc(demande).orElse(null);
+        //return statusDemandeRepository.findTopByDemandeOrderByDateDesc(demande).orElse(null);
+        return statusDemandeRepository.findTopByDemandeOrderByIdDesc(demande).orElse(null);
+    }
+    
+    public void deleteById(int id) {
+        statusDemandeRepository.deleteById(id);
     }
 }

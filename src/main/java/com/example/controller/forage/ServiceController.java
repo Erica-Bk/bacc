@@ -33,7 +33,7 @@ public class ServiceController {
         List<Note> notes = demandeService.findAll();
         mv.addObject("notes", notes);
         return mv;
-    }*/
+    }
 
     @GetMapping("/services")
     public ModelAndView notes() {
@@ -51,5 +51,5 @@ public class ServiceController {
             
         mv.addObject("services", services);
         return mv;
-    }
+    }*/
 }

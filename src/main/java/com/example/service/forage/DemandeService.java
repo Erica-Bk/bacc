@@ -1,5 +1,6 @@
 package com.example.service.forage;
 
+import com.example.entity.forage.Client;
 import com.example.entity.forage.Demande;
 import com.example.repository.forage.DemandeRepository;
 
@@ -16,6 +17,10 @@ public class DemandeService {
 
     public List<Demande> findAll() {
         return demandeRepository.findAll();
+    }
+
+    public List<Demande> findByClient(Client client) {
+        return demandeRepository.findByClient(client);
     }
     
     public Demande findById(int id) {

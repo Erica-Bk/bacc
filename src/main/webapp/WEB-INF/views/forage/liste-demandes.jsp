@@ -10,15 +10,7 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/resultat.css">
 </head>
 <body>
-    <div>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark p-3">
-            <strong class="text-white me-3">ETU003537</strong>
-            <div class="navbar-nav">
-                <a href="${pageContext.request.contextPath}/demandes/list" class="nav-link active">List</a>
-                <a href="${pageContext.request.contextPath}/demandes/create" class="nav-link">Create Demande</a>
-            </div>
-        </nav>
-    </div>
+    <jsp:include page="../inc/nav.jsp" />
     
     <div class="container mt-4">
         <h1 class="text-center mb-4">ETU003537</h1>
@@ -46,7 +38,8 @@
                         <th>Client</th>
                         <th>District</th>
                         <th>Date Demande</th>
-                        <th>Status</th>
+                        <th>Satus</th>
+                        <th>Historique</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -59,6 +52,9 @@
                                     <td>${demande.districtNom}</td>
                                     <td>${demande.date}</td>
                                     <td>${demande.status}</td>
+                                    <td> 
+                                        <a href="${pageContext.request.contextPath}/historique/${demande.id}">Historique</a>
+                                    </td>
                                 </tr>
                             </c:forEach>
                         </c:when>

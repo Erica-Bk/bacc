@@ -1,5 +1,6 @@
 package com.example.entity.forage;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 import jakarta.persistence.*;
@@ -19,8 +20,8 @@ public class Demande {
     @JoinColumn(name = "id_district", nullable = false)
     private District district;
 
-    @Column(name = "date_demande", unique = true, nullable = false)
-    private Date date;
+    @Column(name = "date_demande", nullable = false)
+    private LocalDate date;
 
     public int getId() {
         return id;
@@ -46,11 +47,11 @@ public class Demande {
         this.district = district;
     }
 
-    public Date getDate() {
+    public LocalDate getDate() {
         return date;
     }
 
-    public void setDate(Date date) {
+    public void setDate(LocalDate date) {
         this.date = date;
     }
 }

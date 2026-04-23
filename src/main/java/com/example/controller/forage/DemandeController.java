@@ -2,6 +2,7 @@ package com.example.controller.forage;
 
 import com.example.service.forage.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import com.example.dto.forage.DemandeDTO;
 import com.example.entity.forage.*;
@@ -9,6 +10,7 @@ import com.example.entity.forage.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
@@ -38,24 +40,91 @@ public class DemandeController {
     public ModelAndView listDemandes() {
         ModelAndView mv = new ModelAndView("forage/liste-demandes");
         List<Demande> demandes = demandeService.findAll();
-
+        
         List<DemandeDTO> demandeDTOs = new ArrayList<>();
-
+        
         for(Demande demande: demandes){
-            StatusDemande statusDemande = statusDemandeService.findByDemande(demande);
+            DemandeDTO demandeDTO = new DemandeDTO();
             
-            if (statusDemande != null) {
-                DemandeDTO demandeDTO = new DemandeDTO();
-                
+            demandeDTO.setId(demande.getId());
+            
+            if (demande.getClient() != null) {
                 demandeDTO.setClientNom(demande.getClient().getNom());
-                demandeDTO.setDistrictNom(demande.getDistrict().getNom());
-                demandeDTO.setStatus(statusDemande.getStatus().getNom());
-                demandeDTO.setDate(statusDemande.getDate());
-                
-                demandeDTOs.add(demandeDTO);
+            } else {
+                demandeDTO.setClientNom("N/A");
             }
+            
+            if (demande.getDistrict() != null) {
+                demandeDTO.setDistrictNom(demande.getDistrict().getNom());
+            } else {
+                demandeDTO.setDistrictNom("N/A");
+            }
+            
+            StatusDemande statusDemande = statusDemandeService.findByDemande(demande);
+            if (statusDemande != null) {
+                if (statusDemande.getStatus() != null) {
+                    demandeDTO.setStatus(statusDemande.getStatus().getNom());
+                    demandeDTO.setObservation(statusDemande.getObservation());
+                } else {
+                    demandeDTO.setStatus("En attente");
+                }
+                demandeDTO.setDate(statusDemande.getDate());
+            } else {
+                demandeDTO.setStatus("En attente");
+                demandeDTO.setDate(null);
+            }
+            
+            demandeDTOs.add(demandeDTO);
         }
+        
+        mv.addObject("demandes", demandeDTOs);
+        return mv;
+    }
 
+    @GetMapping("/demandes/{id}")
+    public ModelAndView listDemandesClient(@PathVariable int id) {
+        ModelAndView mv = new ModelAndView("forage/liste-demandes");
+
+        Client client = clientService.findById(id);
+
+        List<Demande> demandes = demandeService.findAll();
+        
+        List<DemandeDTO> demandeDTOs = new ArrayList<>();
+        
+        for(Demande demande: demandes){
+            DemandeDTO demandeDTO = new DemandeDTO();
+            
+            demandeDTO.setId(demande.getId());
+            
+            if (demande.getClient() != null) {
+                demandeDTO.setClientNom(demande.getClient().getNom());
+            } else {
+                demandeDTO.setClientNom("N/A");
+            }
+            
+            if (demande.getDistrict() != null) {
+                demandeDTO.setDistrictNom(demande.getDistrict().getNom());
+            } else {
+                demandeDTO.setDistrictNom("N/A");
+            }
+            
+            StatusDemande statusDemande = statusDemandeService.findByDemande(demande);
+            if (statusDemande != null) {
+                if (statusDemande.getStatus() != null) {
+                    demandeDTO.setStatus(statusDemande.getStatus().getNom());
+                    demandeDTO.setObservation(statusDemande.getObservation());
+                } else {
+                    demandeDTO.setStatus("En attente");
+                }
+                demandeDTO.setDate(statusDemande.getDate());
+            } else {
+                demandeDTO.setStatus("En attente");
+                demandeDTO.setDate(null);
+            }
+            
+            demandeDTOs.add(demandeDTO);
+        }
+        
         mv.addObject("demandes", demandeDTOs);
         return mv;
     }
@@ -75,8 +144,7 @@ public class DemandeController {
 
     @PostMapping("/demandes/insert")
     public ModelAndView insertDemande(@RequestParam("client") int clientId,
-                                       @RequestParam("district") int districtId,
-                                       @RequestParam("date") String date) {
+                                       @RequestParam("district") int districtId){
         ModelAndView mv = new ModelAndView("redirect:/demandes/list");
         
         try {
@@ -88,13 +156,13 @@ public class DemandeController {
             District district = districtService.findById(districtId);
             demande.setDistrict(district);
             
-            demande.setDate(java.sql.Date.valueOf(date));
+            demande.setDate(LocalDate.now());
             
             demandeService.save(demande);
             
             StatusDemande statusDemande = new StatusDemande();
             statusDemande.setDemande(demande);
-            statusDemande.setDate(LocalDate.now());
+            statusDemande.setDate(LocalDateTime.now());
             
             List<Status> statuses = statusService.findAll();
             Status createdStatus = null;

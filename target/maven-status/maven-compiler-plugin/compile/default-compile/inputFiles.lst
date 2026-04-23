@@ -1,6 +1,9 @@
 E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\config\WebConfig.java
 E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\controller\forage\ClientController.java
+E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\controller\forage\DashBoardController.java
 E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\controller\forage\DemandeController.java
+E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\controller\forage\DevisController.java
+E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\controller\forage\ObservationController.java
 E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\controller\forage\ServiceController.java
 E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\controller\GreetingController.java
 E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\controller\NoteController.java
@@ -11,7 +14,9 @@ E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\dto\bacc\Optimisatio
 E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\dto\bacc\ReservationDTO.java
 E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\dto\bacc\TrajetDTO.java
 E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\dto\forage\DemandeDTO.java
+E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\dto\forage\DevisDTO.java
 E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\dto\forage\ServiceDTO.java
+E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\dto\forage\StatusDemandeDTO.java
 E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\dto\Greeting.java
 E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\entity\bacc\Candidat.java
 E:\ITU\L3\Mr Mbola - Mr Aina\bacc\src\main\java\com\example\entity\bacc\Condition.java
